@@ -1,0 +1,33 @@
+@model FlightFormViewModel
+
+@{
+    ViewData["Title"] = "Редактирование рейса";
+}
+
+<h1 class="h3 mb-3">Редактирование рейса</h1>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="col-lg-7">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <div class="mb-3">
+        <label asp-for="AirlineId" class="form-label">Авиакомпания</label>
+        <select asp-for="AirlineId" asp-items="Model.Airlines" class="form-select"></select>
+        <span asp-validation-for="AirlineId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Название рейса</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="DistanceKm" class="form-label">Дальность, км</label>
+        <input asp-for="DistanceKm" class="form-control" type="number" />
+        <span asp-validation-for="DistanceKm" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Назад</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

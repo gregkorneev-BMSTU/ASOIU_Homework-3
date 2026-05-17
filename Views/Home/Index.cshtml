@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="mb-4">
+    <h1 class="display-5">Домашнее задание №3</h1>
+    <p class="lead mb-1">Вариант 14: авиакомпании и рейсы.</p>
+    <p class="text-muted">SQLite, Entity Framework Core Code First, LINQ to Entities, ASP.NET MVC.</p>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <a class="btn btn-primary w-100 py-3" asp-controller="Airlines" asp-action="Index">Авиакомпании</a>
+    </div>
+    <div class="col-md-4">
+        <a class="btn btn-primary w-100 py-3" asp-controller="Flights" asp-action="Index">Рейсы</a>
+    </div>
+    <div class="col-md-4">
+        <a class="btn btn-primary w-100 py-3" asp-controller="Report" asp-action="Index">Отчет</a>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+@model Flight
+
+@{
+    ViewData["Title"] = "Удаление рейса";
+}
+
+<h1 class="h3 mb-3">Удаление рейса</h1>
+
+<div class="alert alert-danger">
+    Удалить рейс «@Model.Name» авиакомпании «@Model.Airline?.Name»?
+</div>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Удалить</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Назад</a>
+</form>

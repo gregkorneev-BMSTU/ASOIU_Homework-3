@@ -1,0 +1,72 @@
+@model ReportViewModel
+
+@{
+    ViewData["Title"] = "Отчет";
+}
+
+<h1 class="h3 mb-4">Отчет</h1>
+
+<section class="mb-5">
+    <h2 class="h5">Раздел 1. Полный список рейсов</h2>
+    <table class="table table-striped table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Название рейса</th>
+                <th>Авиакомпания</th>
+                <th>Дальность, км</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var flight in Model.Flights)
+        {
+            <tr>
+                <td>@flight.Name</td>
+                <td>@flight.AirlineName</td>
+                <td>@flight.DistanceKm</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>
+
+<section class="mb-5">
+    <h2 class="h5">Раздел 2. Количество рейсов по авиакомпаниям</h2>
+    <table class="table table-striped table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Авиакомпания</th>
+                <th>Количество рейсов</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.FlightCounts)
+        {
+            <tr>
+                <td>@item.AirlineName</td>
+                <td>@item.Count</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>
+
+<section class="mb-5">
+    <h2 class="h5">Раздел 3. Средняя дальность маршрута по авиакомпаниям</h2>
+    <table class="table table-striped table-bordered align-middle">
+        <thead>
+            <tr>
+                <th>Авиакомпания</th>
+                <th>Средняя дальность, км</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model.AverageDistances)
+        {
+            <tr>
+                <td>@item.AirlineName</td>
+                <td>@item.AverageDistanceKm.ToString("F1")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</section>
