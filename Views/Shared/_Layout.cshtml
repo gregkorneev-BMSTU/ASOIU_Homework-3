@@ -1,4 +1,6 @@
-﻿<!DOCTYPE html>
+﻿@* Layout — общее View MVC: оно задаёт каркас страниц, но не обращается к БД
+   и отвечает только за отображение общей навигации, сообщений и содержимого View. *@
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="utf-8" />
@@ -13,6 +15,8 @@
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
+                @* asp-controller и asp-action — Tag Helpers. MVC использует их,
+                   чтобы сгенерировать корректный URL к действию выбранного контроллера. *@
                 <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Авиарейсы</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
@@ -47,6 +51,7 @@
             {
                 <div class="alert alert-danger" role="alert">@errorMessage</div>
             }
+            @* RenderBody вставляет сюда конкретное View, выбранное контроллером. *@
             @RenderBody()
         </main>
     </div>

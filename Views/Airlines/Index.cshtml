@@ -1,3 +1,5 @@
+@* @model задаёт строгий тип данных страницы. Список Airline подготовлен
+   действием AirlinesController.Index и передан сюда через View(...). *@
 @model List<Airline>
 
 @{
@@ -6,6 +8,8 @@
 
 <div class="d-flex align-items-center justify-content-between mb-3">
     <h1 class="h3 mb-0">Авиакомпании</h1>
+    @* asp-action — Tag Helper, генерирующий ссылку на действие Create
+       текущего контроллера без ручного составления адреса. *@
     <a class="btn btn-primary" asp-action="Create">Добавить</a>
 </div>
 
@@ -17,6 +21,8 @@
         </tr>
     </thead>
     <tbody>
+    @* View отвечает только за отображение: foreach проходит по коллекции,
+       полученной от контроллера, и создаёт строку таблицы для каждого объекта. *@
     @foreach (var airline in Model)
     {
         <tr>

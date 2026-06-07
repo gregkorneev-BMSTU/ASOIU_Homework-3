@@ -9,6 +9,8 @@ namespace ASOIU_Homework_3.Controllers;
 /// <summary>
 /// Контроллер CRUD-операций для основной таблицы рейсов.
 /// </summary>
+// В MVC этот контроллер связывает страницы рейсов с основной таблицей Flights
+// и реализует её CRUD-операции: просмотр, добавление, изменение и удаление.
 public class FlightsController : Controller
 {
     /// <summary>
@@ -19,7 +21,12 @@ public class FlightsController : Controller
     {
         using var context = new AppDbContext();
         var flights = context.Flights
+            // Include подгружает навигационное свойство Airline в том же запросе,
+            // чтобы View могло вывести название авиакомпании для каждого рейса.
+            // Лямбда flight => flight.Airline указывает, какую связь нужно загрузить.
             .Include(flight => flight.Airline)
+            // OrderBy и ToList — LINQ: сначала формируется сортировка, затем запрос
+            // выполняется и результат материализуется в список.
             .OrderBy(flight => flight.Name)
             .ToList();
 
@@ -33,6 +40,7 @@ public class FlightsController : Controller
     public IActionResult Create()
     {
         using var context = new AppDbContext();
+        // Вспомогательный метод добавляет к ViewModel элементы выпадающего списка.
         return View(CreateFlightFormViewModel(context, new FlightFormViewModel()));
     }
 
@@ -46,6 +54,8 @@ public class FlightsController : Controller
     public IActionResult Create(FlightFormViewModel model)
     {
         using var context = new AppDbContext();
+        // Общая валидация вынесена в отдельный метод, чтобы правила Create и Edit
+        // оставались одинаковыми и не дублировались.
         ValidateFlightForm(context, model);
 
         if (!ModelState.IsValid)
@@ -137,6 +147,7 @@ public class FlightsController : Controller
     {
         using var context = new AppDbContext();
         var flight = context.Flights
+            // Связанная Airline нужна странице подтверждения для показа её названия.
             .Include(item => item.Airline)
             .FirstOrDefault(item => item.Id == id);
 
@@ -175,13 +186,18 @@ public class FlightsController : Controller
     private static FlightFormViewModel CreateFlightFormViewModel(AppDbContext context, FlightFormViewModel model)
     {
         model.Airlines = context.Airlines
+            // Лямбды в цепочке LINQ описывают преобразования данных. Для IQueryable
+            // EF Core хранит их как деревья выражений и переводит поддерживаемые части в SQL.
             .OrderBy(airline => airline.Name)
+            // Select проецирует каждую Entity Airline во вспомогательный SelectListItem,
+            // который MVC использует как пункт HTML-выпадающего списка.
             .Select(airline => new SelectListItem
             {
                 Value = airline.Id.ToString(),
                 Text = airline.Name,
                 Selected = airline.Id == model.AirlineId
             })
+            // ToList выполняет запрос и записывает готовые пункты в ViewModel формы.
             .ToList();
 
         return model;
@@ -189,16 +205,22 @@ public class FlightsController : Controller
 
     private void ValidateFlightForm(AppDbContext context, FlightFormViewModel model)
     {
+        // ValidateFlightForm отвечает за серверную проверку данных формы до записи в БД.
         if (string.IsNullOrWhiteSpace(model.Name))
         {
+            // AddModelError связывает сообщение со свойством формы, поэтому Razor
+            // покажет пользователю ошибку рядом с соответствующим полем.
             ModelState.AddModelError(nameof(model.Name), "Введите название рейса.");
         }
 
+        // Требование варианта 14: дальность маршрута не должна быть отрицательной.
         if (model.DistanceKm < 0)
         {
             ModelState.AddModelError(nameof(model.DistanceKm), "Дальность маршрута не может быть отрицательной.");
         }
 
+        // Any — LINQ-проверка существования выбранной авиакомпании. EF Core переводит
+        // лямбду airline => airline.Id == model.AirlineId в SQL-условие EXISTS.
         if (!context.Airlines.Any(airline => airline.Id == model.AirlineId))
         {
             ModelState.AddModelError(nameof(model.AirlineId), "Выберите существующую авиакомпанию.");

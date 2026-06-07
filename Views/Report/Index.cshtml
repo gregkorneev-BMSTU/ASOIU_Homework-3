@@ -1,3 +1,5 @@
+@* @model задаёт тип всей страницы отчёта. ReportController заполняет эту
+   ViewModel результатами LINQ-запросов, а View отвечает только за их вывод. *@
 @model ReportViewModel
 
 @{
@@ -17,6 +19,7 @@
             </tr>
         </thead>
         <tbody>
+        @* foreach создаёт строки первой таблицы из коллекции полного списка рейсов. *@
         @foreach (var flight in Model.Flights)
         {
             <tr>
@@ -39,6 +42,8 @@
             </tr>
         </thead>
         <tbody>
+        @* Эти элементы уже содержат рассчитанный LINQ-оператором Count результат;
+           Razor не выполняет группировку повторно. *@
         @foreach (var item in Model.FlightCounts)
         {
             <tr>
@@ -60,6 +65,8 @@
             </tr>
         </thead>
         <tbody>
+        @* Коллекция пришла из контроллера уже отсортированной по убыванию средней
+           дальности; цикл отвечает только за последовательное отображение строк. *@
         @foreach (var item in Model.AverageDistances)
         {
             <tr>

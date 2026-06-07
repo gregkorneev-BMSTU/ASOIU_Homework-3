@@ -1,3 +1,5 @@
+@* @model задаёт тип модели View. Контроллер заранее загрузил список рейсов
+   вместе с Airline, поэтому страница только выводит подготовленные данные. *@
 @model List<Flight>
 
 @{
@@ -19,6 +21,8 @@
         </tr>
     </thead>
     <tbody>
+    @* foreach отображает каждый элемент обобщённой коллекции List<Flight>.
+       Запросы к EF Core здесь не выполняются: они остались в контроллере. *@
     @foreach (var flight in Model)
     {
         <tr>
@@ -26,6 +30,8 @@
             <td>@flight.Airline?.Name</td>
             <td>@flight.DistanceKm</td>
             <td class="text-end">
+                @* Tag Helpers asp-action и asp-route-id формируют ссылку на действие
+                   Edit и добавляют идентификатор выбранного рейса в маршрут. *@
                 <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@flight.Id">Редактировать</a>
                 <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@flight.Id">Удалить</a>
             </td>

@@ -8,8 +8,16 @@ namespace ASOIU_Homework_3.Controllers;
 /// <summary>
 /// Контроллер CRUD-операций для справочника авиакомпаний.
 /// </summary>
+// Контроллер — часть Controller в архитектуре MVC: он принимает HTTP-запросы,
+// обращается к модели/БД и выбирает View для отображения результата.
+// Наследование от Controller даёт готовые методы View, NotFound, BadRequest
+// и RedirectToAction — это ещё один пример наследования в ООП.
 public class AirlinesController : Controller
 {
+    // IActionResult — общий интерфейс разных результатов действия. Благодаря
+    // полиморфизму методы контроллера могут вернуть View, RedirectToAction,
+    // NotFound или BadRequest, сохраняя один тип возвращаемого значения.
+
     /// <summary>
     /// Показывает список всех авиакомпаний.
     /// </summary>
@@ -18,7 +26,11 @@ public class AirlinesController : Controller
     {
         using var context = new AppDbContext();
         var airlines = context.Airlines
+            // OrderBy — LINQ-оператор сортировки. Лямбда airline => airline.Name
+            // передаётся как описание свойства, по которому нужно упорядочить записи.
             .OrderBy(airline => airline.Name)
+            // ToList выполняет сформированный EF Core запрос и материализует
+            // результат в обобщённую коллекцию List<Airline>.
             .ToList();
 
         return View(airlines);
@@ -65,6 +77,8 @@ public class AirlinesController : Controller
     public IActionResult Edit(int id)
     {
         using var context = new AppDbContext();
+        // Find ищет Entity по первичному ключу: сначала среди уже отслеживаемых
+        // объектов контекста, затем в БД. Это API DbSet, а не оператор LINQ.
         var airline = context.Airlines.Find(id);
         if (airline is null)
         {
@@ -101,6 +115,7 @@ public class AirlinesController : Controller
         }
 
         using var context = new AppDbContext();
+        // Повторный Find загружает Entity, свойства которой EF Core будет отслеживать.
         var airline = context.Airlines.Find(id);
         if (airline is null)
         {
@@ -123,7 +138,10 @@ public class AirlinesController : Controller
     {
         using var context = new AppDbContext();
         var airline = context.Airlines
+            // Include — расширение EF Core для запроса: оно заранее подгружает
+            // навигационную коллекцию Flights вместе с авиакомпанией.
             .Include(item => item.Flights)
+            // FirstOrDefault — LINQ-оператор. Лямбда задаёт условие поиска по Id.
             .FirstOrDefault(item => item.Id == id);
 
         if (airline is null)
@@ -131,6 +149,7 @@ public class AirlinesController : Controller
             return NotFound();
         }
 
+        // Any без условия проверяет, содержит ли навигационная коллекция хотя бы рейс.
         ViewBag.HasFlights = airline.Flights.Any();
         return View(airline);
     }
@@ -146,12 +165,17 @@ public class AirlinesController : Controller
     public IActionResult DeleteConfirmed(int id)
     {
         using var context = new AppDbContext();
+        // Методы Create, Edit и Delete/Remove вместе с чтением Index реализуют
+        // CRUD: создание, чтение, изменение и удаление записей справочника.
         var airline = context.Airlines.Find(id);
         if (airline is null)
         {
             return NotFound();
         }
 
+        // Any — LINQ-оператор, который в данном запросе EF Core переводит в SQL EXISTS.
+        // Лямбда использует id из параметра DeleteConfirmed: захват внешней переменной
+        // внутри функции является примером замыкания.
         var hasFlights = context.Flights.Any(flight => flight.AirlineId == id);
         if (hasFlights)
         {
