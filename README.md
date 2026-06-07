@@ -1,11 +1,6 @@
 # Домашнее задание №3
 
-Реализованы две версии приложения на C#:
-
-- веб-интерфейс ASP.NET MVC;
-- настольный интерфейс Windows Forms.
-
-Обе версии используют SQLite, Entity Framework Core Code First и LINQ to Entities.
+Используются SQLite, Entity Framework Core Code First и LINQ to Entities.
 
 ## Вариант
 
