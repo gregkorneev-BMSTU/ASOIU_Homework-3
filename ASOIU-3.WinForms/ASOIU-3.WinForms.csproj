@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ASOIU_Homework_3.WinForms</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../Data/AppDbContext.cs" Link="Data/AppDbContext.cs" />
+    <Compile Include="../Data/DbInitializer.cs" Link="Data/DbInitializer.cs" />
+    <Compile Include="../Models/Airline.cs" Link="Models/Airline.cs" />
+    <Compile Include="../Models/Flight.cs" Link="Models/Flight.cs" />
+  </ItemGroup>
+
+</Project>

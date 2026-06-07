@@ -1,6 +1,11 @@
 # Домашнее задание №3
 
-Реализовано приложение на C# с пользовательским веб-интерфейсом ASP.NET MVC, базой данных SQLite и доступом к данным через Entity Framework Core Code First.
+Реализованы две версии приложения на C#:
+
+- веб-интерфейс ASP.NET MVC;
+- настольный интерфейс Windows Forms.
+
+Обе версии используют SQLite, Entity Framework Core Code First и LINQ to Entities.
 
 ## Вариант
 
@@ -20,15 +25,31 @@
 - валидация пустого названия и отрицательного `DistanceKm`;
 - отдельная страница отчета с тремя таблицами;
 - навигационное меню: «Авиакомпании», «Рейсы», «Отчет».
+- отдельный WinForms-клиент с теми же разделами, CRUD-операциями, валидацией и отчетом.
 
-## Как запустить
+## Как запустить веб-версию
 
 ```bash
-dotnet build
-dotnet run
+dotnet run --project ASOIU_Homework-3.csproj
 ```
 
 После запуска откройте URL, который выведет `dotnet run`, например `http://localhost:5000` или `https://localhost:5001`.
+
+## Как запустить WinForms-версию
+
+WinForms-приложение запускается в Windows:
+
+```bash
+dotnet run --project ASOIU-3.WinForms/ASOIU-3.WinForms.csproj
+```
+
+Для сборки сразу обеих реализаций:
+
+```bash
+dotnet build ASOIU-3.slnx
+```
+
+Если команды запускаются из корня репозитория, обе версии работают с общей базой `app.db`.
 
 ## LINQ-запросы в отчете
 
@@ -36,5 +57,4 @@ dotnet run
 - Раздел 2: количество рейсов по авиакомпаниям использует `GroupBy` и `Count`.
 - Раздел 3: средняя дальность маршрута по авиакомпаниям использует `GroupBy`, `Average` и `OrderByDescending`.
 
-Прямые SQL-запросы не используются. В прое
-кте нет `FromSqlRaw` и `ExecuteSqlRaw`; все операции выполняются через Entity Framework Core и LINQ to Entities.
+Прямые SQL-запросы не используются. В проекте нет `FromSqlRaw` и `ExecuteSqlRaw`; все операции выполняются через Entity Framework Core и LINQ to Entities.
