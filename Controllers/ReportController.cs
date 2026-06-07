@@ -5,17 +5,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ASOIU_Homework_3.Controllers;
 
-/// <summary>
-/// Контроллер отчета по рейсам и авиакомпаниям.
-/// </summary>
 // Контроллер получает данные для отчёта через LINQ-запросы и собирает ViewModel.
 // View после этого отвечает только за отображение уже подготовленных результатов.
 public class ReportController : Controller
 {
-    /// <summary>
-    /// Показывает отчет из трех разделов.
-    /// </summary>
-    /// <returns>Страница отчета.</returns>
     public IActionResult Index()
     {
         using var context = new AppDbContext();

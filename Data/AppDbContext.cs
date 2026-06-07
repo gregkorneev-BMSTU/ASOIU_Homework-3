@@ -3,40 +3,23 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ASOIU_Homework_3.Data;
 
-/// <summary>
-/// Контекст базы данных приложения.
-/// </summary>
 // AppDbContext наследуется от DbContext — это пример наследования в ООП.
 // Базовый класс EF Core предоставляет работу с подключением, запросами и сохранением.
 public class AppDbContext : DbContext
 {
-    /// <summary>
-    /// Набор авиакомпаний.
-    /// </summary>
     // DbSet<T> — обобщённый тип EF Core. Здесь T = Airline, поэтому свойство
     // представляет таблицу Airlines и позволяет выполнять запросы к авиакомпаниям.
     public DbSet<Airline> Airlines { get; set; }
 
-    /// <summary>
-    /// Набор рейсов.
-    /// </summary>
     // Здесь T = Flight: DbSet<Flight> соответствует таблице Flights.
     public DbSet<Flight> Flights { get; set; }
 
-    /// <summary>
-    /// Настраивает подключение к SQLite.
-    /// </summary>
-    /// <param name="optionsBuilder">Построитель параметров контекста.</param>
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
         // Провайдер SQLite хранит данные проекта в локальном файле app.db.
         optionsBuilder.UseSqlite("Data Source=app.db");
     }
 
-    /// <summary>
-    /// Настраивает модель данных Entity Framework Core.
-    /// </summary>
-    /// <param name="modelBuilder">Построитель модели.</param>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         // Переопределённый метод OnModelCreating настраивает модель БД через Fluent API.

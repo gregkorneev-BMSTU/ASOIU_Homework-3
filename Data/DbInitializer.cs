@@ -3,17 +3,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ASOIU_Homework_3.Data;
 
-/// <summary>
-/// Инициализатор базы данных и начальных записей.
-/// </summary>
 // Инициализатор отделяет подготовку базы и тестовых данных от контроллеров:
 // приложение получает готовую БД при запуске, а MVC-слой занимается запросами.
 public static class DbInitializer
 {
-    /// <summary>
-    /// Создает базу данных при первом запуске и добавляет начальные данные, если база пуста.
-    /// </summary>
-    /// <param name="context">Контекст базы данных.</param>
     public static void Initialize(AppDbContext context)
     {
         // EnsureCreated создаёт файл базы и таблицы при первом запуске.

@@ -5,9 +5,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ASOIU_Homework_3.Controllers;
 
-/// <summary>
-/// Контроллер CRUD-операций для справочника авиакомпаний.
-/// </summary>
 // Контроллер — часть Controller в архитектуре MVC: он принимает HTTP-запросы,
 // обращается к модели/БД и выбирает View для отображения результата.
 // Наследование от Controller даёт готовые методы View, NotFound, BadRequest
@@ -18,10 +15,6 @@ public class AirlinesController : Controller
     // полиморфизму методы контроллера могут вернуть View, RedirectToAction,
     // NotFound или BadRequest, сохраняя один тип возвращаемого значения.
 
-    /// <summary>
-    /// Показывает список всех авиакомпаний.
-    /// </summary>
-    /// <returns>Страница списка авиакомпаний.</returns>
     public IActionResult Index()
     {
         using var context = new AppDbContext();
@@ -36,20 +29,11 @@ public class AirlinesController : Controller
         return View(airlines);
     }
 
-    /// <summary>
-    /// Показывает форму добавления авиакомпании.
-    /// </summary>
-    /// <returns>Страница добавления авиакомпании.</returns>
     public IActionResult Create()
     {
         return View(new AirlineFormViewModel());
     }
 
-    /// <summary>
-    /// Добавляет авиакомпанию.
-    /// </summary>
-    /// <param name="model">Данные формы авиакомпании.</param>
-    /// <returns>Переход к списку или форма с ошибками.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Create(AirlineFormViewModel model)
@@ -69,11 +53,6 @@ public class AirlinesController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    /// <summary>
-    /// Показывает форму редактирования авиакомпании.
-    /// </summary>
-    /// <param name="id">Идентификатор авиакомпании.</param>
-    /// <returns>Страница редактирования или ошибка 404.</returns>
     public IActionResult Edit(int id)
     {
         using var context = new AppDbContext();
@@ -92,12 +71,6 @@ public class AirlinesController : Controller
         });
     }
 
-    /// <summary>
-    /// Сохраняет измененное название авиакомпании.
-    /// </summary>
-    /// <param name="id">Идентификатор авиакомпании.</param>
-    /// <param name="model">Данные формы авиакомпании.</param>
-    /// <returns>Переход к списку или форма с ошибками.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Edit(int id, AirlineFormViewModel model)
@@ -129,11 +102,6 @@ public class AirlinesController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    /// <summary>
-    /// Показывает страницу подтверждения удаления авиакомпании.
-    /// </summary>
-    /// <param name="id">Идентификатор авиакомпании.</param>
-    /// <returns>Страница подтверждения или ошибка 404.</returns>
     public IActionResult Delete(int id)
     {
         using var context = new AppDbContext();
@@ -154,11 +122,6 @@ public class AirlinesController : Controller
         return View(airline);
     }
 
-    /// <summary>
-    /// Удаляет авиакомпанию, если у нее нет связанных рейсов.
-    /// </summary>
-    /// <param name="id">Идентификатор авиакомпании.</param>
-    /// <returns>Переход к списку авиакомпаний.</returns>
     [HttpPost]
     [ActionName("Delete")]
     [ValidateAntiForgeryToken]

@@ -6,17 +6,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace ASOIU_Homework_3.Controllers;
 
-/// <summary>
-/// Контроллер CRUD-операций для основной таблицы рейсов.
-/// </summary>
 // В MVC этот контроллер связывает страницы рейсов с основной таблицей Flights
 // и реализует её CRUD-операции: просмотр, добавление, изменение и удаление.
 public class FlightsController : Controller
 {
-    /// <summary>
-    /// Показывает список всех рейсов с названиями авиакомпаний.
-    /// </summary>
-    /// <returns>Страница списка рейсов.</returns>
     public IActionResult Index()
     {
         using var context = new AppDbContext();
@@ -33,10 +26,6 @@ public class FlightsController : Controller
         return View(flights);
     }
 
-    /// <summary>
-    /// Показывает форму добавления рейса.
-    /// </summary>
-    /// <returns>Страница добавления рейса.</returns>
     public IActionResult Create()
     {
         using var context = new AppDbContext();
@@ -44,11 +33,6 @@ public class FlightsController : Controller
         return View(CreateFlightFormViewModel(context, new FlightFormViewModel()));
     }
 
-    /// <summary>
-    /// Добавляет рейс.
-    /// </summary>
-    /// <param name="model">Данные формы рейса.</param>
-    /// <returns>Переход к списку или форма с ошибками.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Create(FlightFormViewModel model)
@@ -75,11 +59,6 @@ public class FlightsController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    /// <summary>
-    /// Показывает форму редактирования рейса.
-    /// </summary>
-    /// <param name="id">Идентификатор рейса.</param>
-    /// <returns>Страница редактирования или ошибка 404.</returns>
     public IActionResult Edit(int id)
     {
         using var context = new AppDbContext();
@@ -100,12 +79,6 @@ public class FlightsController : Controller
         return View(CreateFlightFormViewModel(context, model));
     }
 
-    /// <summary>
-    /// Сохраняет изменения рейса.
-    /// </summary>
-    /// <param name="id">Идентификатор рейса.</param>
-    /// <param name="model">Данные формы рейса.</param>
-    /// <returns>Переход к списку или форма с ошибками.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     public IActionResult Edit(int id, FlightFormViewModel model)
@@ -138,11 +111,6 @@ public class FlightsController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    /// <summary>
-    /// Показывает страницу подтверждения удаления рейса.
-    /// </summary>
-    /// <param name="id">Идентификатор рейса.</param>
-    /// <returns>Страница подтверждения или ошибка 404.</returns>
     public IActionResult Delete(int id)
     {
         using var context = new AppDbContext();
@@ -159,11 +127,6 @@ public class FlightsController : Controller
         return View(flight);
     }
 
-    /// <summary>
-    /// Удаляет рейс.
-    /// </summary>
-    /// <param name="id">Идентификатор рейса.</param>
-    /// <returns>Переход к списку рейсов.</returns>
     [HttpPost]
     [ActionName("Delete")]
     [ValidateAntiForgeryToken]
