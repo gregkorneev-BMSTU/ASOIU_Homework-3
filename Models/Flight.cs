@@ -9,10 +9,6 @@ public class Flight
     // Внешний ключ хранит Id связанной авиакомпании и соединяет таблицу Flights
     // со справочной таблицей Airlines.
     public int AirlineId { get; set; }
-
-    // Навигационное свойство даёт доступ от рейса к связанному объекту Airline.
-    // Пара AirlineId/Airline используется EF Core при построении внешнего ключа
-    // и объектной связи между таблицами.
     public Airline? Airline { get; set; }
 
     public string Name { get; set; } = string.Empty;
